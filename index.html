@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Performance Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+<aside id="sidebar">
+  <div class="brand"><i data-lucide="bar-chart-3"></i> Finsight</div>
+  <nav>
+    <a href="#dashboard"><i data-lucide="layout-dashboard"></i>Dashboard</a>
+    <a href="#transactions"><i data-lucide="arrow-left-right"></i>Transactions</a>
+    <a href="#reports"><i data-lucide="file-bar-chart"></i>Reports</a>
+    <a href="#settings"><i data-lucide="settings"></i>Settings</a>
+  </nav>
+  <small>Demo data, stored in this browser</small>
+</aside>
+<div id="backdrop"></div>
+<div class="shell">
+  <header>
+    <button id="menu" class="icon" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+    <span class="grow"></span>
+    <button id="find" class="icon" aria-label="Search transactions"><i data-lucide="search"></i></button>
+    <div class="bell">
+      <button id="bell" class="icon" aria-label="Notifications" aria-expanded="false"><i data-lucide="bell"></i><b id="badge"></b></button>
+      <div id="notes" class="panel" hidden></div>
+    </div>
+    <button id="theme" class="icon" aria-label="Toggle dark mode"><i data-lucide="sun-moon"></i></button>
+    <a class="user" href="#settings" aria-label="Profile settings"><span id="avatar" class="avatar"></span><span class="who"><span id="userName"></span><small>demo@example.com</small></span></a>
+  </header>
+  <main>
+    <div class="heading"><h1 id="title"></h1><p id="subtitle"></p><time id="today"></time></div>
+    <div class="toolbar" id="filters">
+      <select id="preset" aria-label="Date range">
+        <option value="3">Last 3 months</option><option value="6" selected>Last 6 months</option>
+        <option value="ytd">Year to date</option><option value="all">All time</option><option value="custom">Custom range</option>
+      </select>
+      <label>From <input type="date" id="from"></label>
+      <label>To <input type="date" id="to"></label>
+      <div class="seg" role="group" aria-label="Chart period">
+        <button data-mode="month">Monthly</button><button data-mode="year">Yearly</button>
+      </div>
+    </div>
+
+    <section data-view="dashboard">
+      <div class="kpis" id="kpis"></div>
+      <div class="dash">
+        <div class="col">
+          <article class="card"><h2>Revenue vs expenses</h2><div class="chart"><canvas id="cCompare"></canvas></div></article>
+          <article class="card"><div class="row"><h2>Recent transactions</h2><a href="#transactions">View all</a></div><div class="scroll" id="recent"></div></article>
+        </div>
+        <div class="col">
+          <article class="card"><h2>Net profit trend</h2><div class="chart"><canvas id="cNet"></canvas></div></article>
+          <article class="card"><div class="row"><h2>Alerts</h2><a href="#transactions">View all</a></div><ul id="alerts"></ul></article>
+        </div>
+      </div>
+      <div class="charts">
+        <article class="card"><h2>Income and expenses</h2><div class="chart"><canvas id="cPerf"></canvas></div></article>
+        <article class="card"><h2>Profit margin trend</h2><div class="chart"><canvas id="cMargin"></canvas></div></article>
+      </div>
+    </section>
+
+    <section data-view="transactions" hidden>
+      <article class="card">
+        <div class="toolbar">
+          <input type="search" id="search" placeholder="Search ID or description" aria-label="Search transactions">
+          <select id="category" aria-label="Category"></select>
+          <button id="add" class="primary"><i data-lucide="plus"></i>Add new transaction</button>
+        </div>
+        <div class="scroll" id="table"></div>
+      </article>
+    </section>
+
+    <section data-view="reports" hidden>
+      <article class="card"><h2>Performance by period</h2><div class="scroll" id="report"></div></article>
+    </section>
+
+    <section data-view="settings" hidden>
+      <article class="card narrow">
+        <h2>Profile</h2>
+        <form id="profile" class="fields"><label>Display name<input name="name" required maxlength="40"></label><button class="primary">Save profile</button></form>
+        <h2>Data</h2>
+        <div class="toolbar"><button id="reset">Reset demo data</button><button id="clear" class="danger">Delete all transactions</button></div>
+      </article>
+    </section>
+  </main>
+</div>
+
+<dialog id="dialog">
+  <form id="txForm" class="fields">
+    <h2 id="formTitle"></h2>
+    <label>Date<input type="date" name="date" required></label>
+    <label>Description<input name="description" required maxlength="80"></label>
+    <label>Type<select name="type"><option>Income</option><option>Expense</option></select></label>
+    <label>Category<select name="category"></select></label>
+    <label>Amount (IDR)<input type="number" name="amount" min="1" max="1000000000000" step="1" required inputmode="numeric"></label>
+    <label>Method<select name="method"><option>Bank transfer</option><option>Virtual account</option><option>Card</option><option>Cash</option></select></label>
+    <label>Status<select name="status"><option>Completed</option><option>Pending</option></select></label>
+    <div class="row"><button type="button" id="cancel">Cancel</button><button class="primary">Save transaction</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+<script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
