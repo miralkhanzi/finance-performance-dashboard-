@@ -37,7 +37,7 @@ function draw(id, rows, series, percent = false) {
       responsive: true, maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
       plugins: {
-        legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } },
+        legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, boxHeight: 8 } },
         tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${format(c.raw)}` } },
       },
       scales: {
