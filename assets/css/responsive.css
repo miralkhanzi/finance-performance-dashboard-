@@ -17,3 +17,10 @@
   .toolbar input[type=search],#category,#add{width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+input[type=date]{-webkit-appearance:none;appearance:none;max-width:100%;min-width:0}
+#filters label,.fields,.fields label{min-width:0}
+.fields,.fields label{grid-template-columns:minmax(0,1fr)}
+@media (max-width:700px){
+#recent th:nth-child(n+3),#recent td:nth-child(n+3),#recent .avatar{display:none}
+#recent td:first-child{white-space:normal}
+}
